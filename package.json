@@ -19,7 +19,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "package": "npm run build && node scripts/package.mjs",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "store-frames": "node scripts/store-frames.mjs"
   },
   "dependencies": {
     "react": "18.3.1",
