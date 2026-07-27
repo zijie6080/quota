@@ -47,9 +47,16 @@ export function formatMetric(
     case 'remaining_money':
       if (typeof metric.monetaryValue === 'number') valueText = `${approx}${t.money(metric.monetaryValue, metric.currency)}`;
       break;
-    case 'availability':
-      valueText = t.t(statusLabelKey(status) as MessageKey);
+    case 'availability': {
+      const availKey =
+        metric.availability === 'exhausted'
+          ? 'status_exhausted'
+          : metric.availability === 'near_limit'
+            ? 'status_near_limit'
+            : 'status_available';
+      valueText = t.t(availKey);
       break;
+    }
     default:
       valueText = t.t('status_unavailable');
   }
