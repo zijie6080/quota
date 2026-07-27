@@ -1,0 +1,14 @@
+{
+  "app_name": {
+    "message": "AI Usage Monitor",
+    "description": "Extension name"
+  },
+  "app_short_name": {
+    "message": "AI Usage",
+    "description": "Short extension name"
+  },
+  "app_description": {
+    "message": "See your AI subscription quota and API usage right inside the AI sites you use — Claude, ChatGPT and more. Local-only, no account.",
+    "description": "Store/manifest description"
+  }
+}

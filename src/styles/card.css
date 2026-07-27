@@ -1,0 +1,233 @@
+/*
+ * Quota widget styles. Used two ways:
+ *  - injected as a raw string into the content-script Shadow DOM (isolated from
+ *    the host page), and
+ *  - imported by the popup/options pages so the same widgets render identically.
+ * Status colours are applied inline from src/shared/quota/status.ts (single
+ * source of truth); this file only handles layout/typography.
+ */
+.aum-root {
+  --aum-font: system-ui, sans-serif;
+  --aum-fs: 13px;
+  --aum-bg: #fff;
+  --aum-border: rgba(0, 0, 0, 0.08);
+  --aum-text: #1a1a1a;
+  --aum-muted: #6b7280;
+  --aum-radius: 12px;
+  --aum-pad: 12px;
+  font-family: var(--aum-font);
+  font-size: var(--aum-fs);
+  color: var(--aum-text);
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+.aum-root *,
+.aum-root *::before,
+.aum-root *::after {
+  box-sizing: border-box;
+}
+
+.aum-card {
+  background: var(--aum-bg);
+  border: 1px solid var(--aum-border);
+  border-radius: var(--aum-radius);
+  padding: var(--aum-pad);
+  position: relative;
+  width: 100%;
+}
+
+.aum-controls {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 2px;
+  opacity: 0.28;
+  transition: opacity 0.15s ease;
+}
+.aum-card:hover .aum-controls,
+.aum-controls:focus-within {
+  opacity: 1;
+}
+.aum-ctrl-btn {
+  border: none;
+  background: transparent;
+  color: var(--aum-muted);
+  cursor: pointer;
+  padding: 3px;
+  border-radius: 6px;
+  line-height: 0;
+  font-size: 12px;
+}
+.aum-ctrl-btn:hover {
+  background: rgba(127, 127, 127, 0.15);
+}
+.aum-ctrl-btn[aria-pressed='true'] {
+  color: var(--aum-text);
+  background: rgba(127, 127, 127, 0.18);
+}
+
+.aum-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.aum-metric-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.aum-metric-label {
+  color: var(--aum-text);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.aum-metric-value {
+  color: var(--aum-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.aum-metric-value .aum-tag {
+  font-size: 0.82em;
+  opacity: 0.85;
+  margin-right: 2px;
+}
+.aum-bar {
+  margin-top: 5px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(127, 127, 127, 0.18);
+  overflow: hidden;
+}
+.aum-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+.aum-reset {
+  margin-top: 3px;
+  color: var(--aum-muted);
+  font-size: 0.86em;
+}
+
+.aum-others {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--aum-border);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--aum-muted);
+  font-size: 0.86em;
+}
+.aum-other-item {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.aum-other-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.aum-badge {
+  margin-top: 8px;
+  color: var(--aum-muted);
+  font-size: 0.72em;
+  opacity: 0.55;
+  text-align: right;
+}
+
+.aum-status-msg {
+  color: var(--aum-muted);
+  padding: 4px 0;
+}
+
+.aum-conflict {
+  margin-top: 8px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.84em;
+}
+.aum-conflict button {
+  border: 1px solid var(--aum-border);
+  background: transparent;
+  color: var(--aum-text);
+  border-radius: 6px;
+  padding: 2px 8px;
+  cursor: pointer;
+  font-size: 0.92em;
+}
+
+.aum-enable {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.aum-enable-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 7px 12px;
+  background: #2f6df6;
+  color: #fff;
+  cursor: pointer;
+  font-size: var(--aum-fs);
+  font-weight: 500;
+}
+.aum-enable-btn:hover {
+  filter: brightness(1.05);
+}
+
+/* Mini card */
+.aum-mini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.aum-mini .aum-bar {
+  flex: 1;
+  margin-top: 0;
+}
+
+/* Floating shell */
+.aum-floating {
+  position: fixed;
+  z-index: 2147483000;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  border-radius: var(--aum-radius);
+}
+.aum-drag-handle {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.aum-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+@keyframes aum-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aum-bar-fill,
+  .aum-controls {
+    transition: none;
+  }
+  [style*='aum-spin'] {
+    animation: none !important;
+  }
+}

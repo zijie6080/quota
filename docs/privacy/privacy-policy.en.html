@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Usage Monitor — Privacy Policy</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { max-width: 760px; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
+      h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; margin-top: 1.8rem; }
+      code { background: rgba(127,127,127,.15); padding: 0 .3em; border-radius: 4px; }
+      .muted { opacity: .7; }
+    </style>
+  </head>
+  <body>
+    <h1>AI Usage Monitor — Privacy Policy</h1>
+    <p class="muted">Last updated: 2026-07-27</p>
+    <p>AI Usage Monitor ("the extension") is a free, open-source (MIT) Chrome extension. Its single purpose is to show your AI subscription quota and API usage inside the AI websites you already use.</p>
+
+    <h2>Summary</h2>
+    <ul>
+      <li>No account. No server. No cloud sync. No analytics. No telemetry. No ads.</li>
+      <li>All data stays in your browser's local extension storage.</li>
+      <li>We never sell or share your data.</li>
+    </ul>
+
+    <h2>What the extension reads</h2>
+    <ul>
+      <li>Plan / subscription name.</li>
+      <li>Quota numbers, used/remaining amounts, reset times.</li>
+      <li>Current model name and operation types (image, file, research, code).</li>
+      <li>Necessary "an action happened" events for local estimation.</li>
+      <li>API balance, cost, budget and rate-limit values (via official APIs you connect).</li>
+    </ul>
+
+    <h2>What the extension does NOT read</h2>
+    <ul>
+      <li>Chat messages, your prompts, or AI responses.</li>
+      <li>Code, file contents, or uploaded file names.</li>
+      <li>Conversation titles, contacts, browsing history.</li>
+      <li>Authentication cookies, session tokens, CSRF tokens, or Authorization headers.</li>
+      <li>Any page response body unrelated to quota.</li>
+    </ul>
+    <p>There is no general fetch/XHR traffic listener.</p>
+
+    <h2>Local storage</h2>
+    <p>All settings, manual quota, current-period estimates, floating positions and API keys are stored only in <code>chrome.storage.local</code> on your device. This is local browser storage — it is <strong>not</strong> an encrypted vault, and we do not describe it as one. Local storage is locked to trusted extension contexts, so content scripts cannot read it.</p>
+
+    <h2>API keys</h2>
+    <p>API keys are stored only on your device. The UI shows only the last 4 characters; there is no reveal feature. Keys are read only in the background service worker and sent only to the corresponding official platform API over HTTPS — never to the developer, never in URLs, and redacted from error messages. Content scripts never receive API keys.</p>
+
+    <h2>Local estimation</h2>
+    <p>If enabled, the extension counts local event <em>types</em> (never content) to estimate current-period usage. Counters clear at reset and are never kept as history.</p>
+
+    <h2>Website permissions</h2>
+    <p>The extension requests access to a specific AI site only when you enable it, from a button click.</p>
+
+    <h2>Data sent to third parties</h2>
+    <p>The only outbound requests go to official platform APIs you explicitly connect (e.g. DeepSeek's balance endpoint), using your key, to fetch your own usage/balance.</p>
+
+    <h2>Data retention &amp; deletion</h2>
+    <p>Data lives on your device until you delete it. Estimate counters clear at reset. "Clear all local data" deletes settings, manual quota, estimates, API keys and positions, and can also remove granted site permissions.</p>
+
+    <h2>Contact</h2>
+    <p>Open an issue in the project repository.</p>
+  </body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 额度助手 — 隐私政策</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { max-width: 760px; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.7; }
+      h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; margin-top: 1.8rem; }
+      code { background: rgba(127,127,127,.15); padding: 0 .3em; border-radius: 4px; }
+      .muted { opacity: .7; }
+    </style>
+  </head>
+  <body>
+    <h1>AI 额度助手 — 隐私政策</h1>
+    <p class="muted">最后更新：2026-07-27</p>
+    <p>AI 额度助手（“本扩展”）是一款免费、开源（MIT）的 Chrome 扩展。它的单一用途是：在你正在使用的 AI 网站中，直接显示你的订阅额度与 API 用量。</p>
+
+    <h2>概要</h2>
+    <ul>
+      <li>无账号、无服务器、无云同步、无数据分析、无遥测、无广告。</li>
+      <li>所有数据仅保存在你浏览器的本地扩展存储中。</li>
+      <li>我们绝不出售或共享你的数据。</li>
+    </ul>
+
+    <h2>本扩展会读取什么</h2>
+    <ul>
+      <li>套餐 / 订阅名称。</li>
+      <li>额度数值、已用 / 剩余量、重置时间。</li>
+      <li>当前模型名称与操作类型（图片、文件、研究、代码）。</li>
+      <li>用于本地估算所需的“发生了一次操作”事件。</li>
+      <li>API 余额、费用、预算与速率限制（通过你连接的官方 API）。</li>
+    </ul>
+
+    <h2>本扩展不会读取什么</h2>
+    <ul>
+      <li>聊天正文、你的提示词或 AI 回复正文。</li>
+      <li>代码、文件内容或上传文件名称。</li>
+      <li>对话标题、联系人、浏览历史。</li>
+      <li>身份验证 Cookie、Session Token、CSRF Token 或 Authorization 请求头。</li>
+      <li>页面中与额度无关的任何响应正文。</li>
+    </ul>
+    <p>本扩展不建立通用的 fetch/XHR 全流量监听器。</p>
+
+    <h2>本地存储</h2>
+    <p>所有设置、手动额度、当前周期估算、悬浮位置和 API Key 仅保存在你设备上的 <code>chrome.storage.local</code> 中。这是本地浏览器存储——它<strong>不是</strong>加密保险箱，我们也不会如此宣称。本地存储被限制为仅受信任的扩展上下文可访问，内容脚本无法读取。</p>
+
+    <h2>API Key</h2>
+    <p>API Key 仅保存在你设备本地；界面只显示末尾 4 位，无“显示完整 Key”功能。Key 仅在后台 Service Worker 内读取，仅通过 HTTPS 发送给对应平台官方 API——绝不发送给开发者、绝不放入 URL，并在错误信息中脱敏。内容脚本永不接收 API Key。</p>
+
+    <h2>本地估算</h2>
+    <p>开启后，本扩展只统计本地事件<em>类型</em>（绝不读取内容）以估算当前周期用量。计数在重置时清空，绝不保留为历史。</p>
+
+    <h2>网站权限</h2>
+    <p>只有当你点击按钮启用某个 AI 网站时，本扩展才会申请该网站的访问权限。</p>
+
+    <h2>发送给第三方的数据</h2>
+    <p>唯一的对外请求发送给你明确连接的官方平台 API（例如 DeepSeek 余额接口），使用你的密钥，获取你自己的用量 / 余额。</p>
+
+    <h2>数据保留与删除</h2>
+    <p>数据保存在你的设备上直至你删除。估算计数在重置时清空。“清除全部本地数据”会删除设置、手动额度、估算、API Key 与悬浮位置，并可选择同时移除已授予的网站权限。</p>
+
+    <h2>联系方式</h2>
+    <p>请在项目仓库中提交 issue。</p>
+  </body>
+</html>
