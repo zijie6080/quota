@@ -3,6 +3,9 @@
 // need nothing here.
 import { vi } from 'vitest';
 
+// Enable React 18 act() support for component tests.
+(globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
 if (!('matchMedia' in globalThis)) {
   // jsdom lacks matchMedia; provide a light-theme default.
   Object.defineProperty(globalThis, 'matchMedia', {

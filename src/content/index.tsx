@@ -16,19 +16,19 @@ async function main() {
   if (w[INJECT_FLAG]) return; // already mounted in this document
   const platformId = matchPlatform(location.href);
   if (!platformId) return;
-  w[INJECT_FLAG] = true;
 
+  // The flag is only committed once the card is actually mounted, so a transient
+  // failure (e.g. the service worker was briefly asleep) doesn't permanently
+  // block a later re-injection. createShadowHost's HOST_ID check prevents any
+  // real double-mount.
   const res = await sendToBackground({ type: 'GET_CONTENT_STATE', platformId });
   if (!res.ok || !res.contentState) return;
   const initial = res.contentState;
-  if (!initial.settings.enabled) {
-    // Not enabled here (the popup handles enabling); render nothing in-page.
-    w[INJECT_FLAG] = false;
-    return;
-  }
+  if (!initial.settings.enabled) return; // not enabled here; popup handles enabling
 
   const mount = createShadowHost();
   if (!mount) return; // host already exists
+  w[INJECT_FLAG] = true;
 
   const adapter = createAdapter(platformId);
   const root = createRoot(mount.mountEl);

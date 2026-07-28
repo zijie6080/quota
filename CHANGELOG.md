@@ -29,6 +29,15 @@ Semantic Versioning.
 - Unit tests (Vitest), e2e smoke tests (Playwright), docs, privacy policy, and
   store materials. Production build + ZIP packaging with a demo/secret scan.
 
+### Fixed
+
+- Enabling a site from the popup/options now works reliably. The service worker
+  no longer re-calls `chrome.permissions.request` (which rejects without a user
+  gesture and aborted the enable). It verifies with `permissions.contains`, and a
+  new `permissions.onAdded` listener finalises enabling even if the popup closes
+  when the Chrome prompt appears. Startup reconciliation auto-heals installs left
+  in a "permission granted but not enabled" state and injects into open tabs.
+
 ### Known limitations
 
 - Page reading for Claude/ChatGPT/Gemini/Cursor/Codex is experimental and depends

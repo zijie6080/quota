@@ -7,6 +7,8 @@ import {
   disablePlatform,
   enablePlatform,
   handleLocalEvent,
+  onPermissionsAdded,
+  onPermissionsRemoved,
   reconcileRegistrations,
   saveUiState,
 } from './service';
@@ -30,6 +32,15 @@ chrome.runtime.onStartup.addListener(() => {
 });
 // Also run on first load of the worker.
 void init();
+
+// Enabling a site works even if the popup/options page closed when the Chrome
+// permission prompt appeared: react to the grant here.
+chrome.permissions.onAdded.addListener((perms) => {
+  void onPermissionsAdded(perms);
+});
+chrome.permissions.onRemoved.addListener((perms) => {
+  void onPermissionsRemoved(perms);
+});
 
 chrome.runtime.onMessage.addListener((raw, sender, sendResponse) => {
   if (!isValidMessage(raw)) {
